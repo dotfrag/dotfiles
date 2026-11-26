@@ -22,7 +22,7 @@
 	// Modules configuration
 	"sway/workspaces": {
 		"enable-bar-scroll": true,
-		"smooth-scrolling-threshold": 3,
+		// "smooth-scrolling-threshold": 1,
 		"format": "{icon}",
 		"format-icons": {
 			"1": "󰯊",

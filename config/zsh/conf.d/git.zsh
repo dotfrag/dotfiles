@@ -47,12 +47,28 @@ alias gunignore='git update-index --no-assume-unchanged'
 alias lg='lazygit'
 
 gr() {
-  if [[ ${PWD} == *".git"* ]]; then
-    cd ..
-    $0
-  else
-    cd "$(git rev-parse --show-toplevel || echo .)" || return
+  local dir=${PWD} root marker
+  local -a markers=(.git .gitignore node_modules .env)
+
+  if root=$(git rev-parse --show-toplevel 2> /dev/null); then
+    builtin cd -- "${root}" || return
+    return $?
   fi
+
+  while true; do
+    for marker in "${markers[@]}"; do
+      if [[ -e "${dir}/${marker}" ]]; then
+        builtin cd -- "${dir}" || return
+        return $?
+      fi
+    done
+
+    [[ ${dir} == / ]] && break
+    dir=${dir:h}
+  done
+
+  echo "$0: no project root found" >&2
+  return 1
 }
 
 # lazygit filter path

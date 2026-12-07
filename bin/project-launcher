@@ -35,9 +35,11 @@ elif [[ $1 == "zed" ]]; then
   fi
 elif [[ $1 == "nvim" ]]; then
   if command -v neovide > /dev/null; then
-    neovide -- --cmd "cd ${p}"
+    # neovide -- --cmd "cd ${p}"
+    neovide --chdir "${p}"
   elif command -v kitty > /dev/null; then
-    kitty nvim --cmd "cd ${p}"
+    # kitty nvim --cmd "cd ${p}"
+    kitty --directory "${p}" nvim
   else
     echo "Kitty terminal not found."
     exit 1

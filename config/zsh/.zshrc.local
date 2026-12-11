@@ -111,4 +111,4 @@ prompt off
 check_com -c starship && eval "$(starship init zsh)"
 
 # ---------------------------------------------------------------------- HISTORY
-check_com -c atuin && eval "$(atuin init zsh --disable-up-arrow)"
+check_com -c atuin && eval "$(atuin init zsh)"

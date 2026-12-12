@@ -61,13 +61,18 @@ feb() {
     --bind 'enter:become($EDITOR {+}),ctrl-v:become(vi {+})'
 }
 fed() {
+  # ./functions.zsh:349
   local dots="${XDG_DATA_HOME:-${HOME}/.local/share}/dots"
   # shellcheck disable=SC2016
-  local bind='one:become($EDITOR ~/repos/{+}),enter:become($EDITOR ~/repos/{+}),ctrl-v:become(vi ~/repos/{+})'
-  if [[ -n $1 ]]; then
-    rg "$1" "${dots}" | fzf --multi --bind "${bind}"
+  local -a args=(
+    '--multi'
+    '--with-nth' '2'
+    '--bind'
+    'one:become($EDITOR {+1}),enter:become($EDITOR {+1}),ctrl-v:become(vi {+1})')
+  if [[ -n ${1-} ]]; then
+    rg "${1-}" "${dots}" | fzf "${args[@]}"
   else
-    fzf --multi --bind "${bind}" < "${dots}"
+    fzf "${args[@]}" < "${dots}"
   fi
 }
 

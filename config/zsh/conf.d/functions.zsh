@@ -357,7 +357,7 @@ update-dots() {
       done
   done \
     | rg -v 'ttf$' \
-    | sed "s+^${HOME}/repos/++" \
+    | perl -pe "s+^(${HOME}/repos/(.*))+\1 \2+" \
     | sort -u > "${dots}"
 }
 

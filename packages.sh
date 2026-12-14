@@ -89,6 +89,7 @@ packages_pacman_desktop=(
   brightnessctl
   croc
   direnv
+  firefox
   gammastep
   github-cli
   gnome-keyring

@@ -13,7 +13,8 @@ export FZF_DEFAULT_OPTS="--height 30% --reverse --border --info inline-right \
 --bind 'ctrl-b:preview-page-up,ctrl-f:preview-page-down' \
 --bind 'ctrl-u:preview-half-page-up,ctrl-d:preview-half-page-down' \
 --bind 'ctrl-/:change-preview-window(hidden|)' \
---marker '▏' --prompt '▌ '"
+--marker '▏' --prompt '▌ '\
+--spinner 🌑🌒🌓🌔🌕🌖🌗🌘"
 
 # catppuccin colors (https://raw.githubusercontent.com/catppuccin/fzf/refs/heads/main/themes/catppuccin-fzf-macchiato.sh)
 export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} \

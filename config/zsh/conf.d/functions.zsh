@@ -739,16 +739,16 @@ zipdiff() {
   git diff -U999 --no-index <(echo "${contents_1}") <(echo "${contents_2}")
 }
 
-# adb download and run
-adb() {
-  if ! [[ -x /tmp/platform-tools/adb ]]; then
-    local url=https://dl.google.com/android/repository/platform-tools-latest-linux.zip
-    local file_path=/tmp/platform-tools.zip
-    wget --quiet --show-progress -nc -O "${file_path}" "${url}"
-    unzip "${file_path}" -d /tmp
-  fi
-  HOME=${XDG_DATA_HOME:-${HOME}/.local/share}/android /tmp/platform-tools/adb "$@"
-}
+# # adb download and run
+# adb() {
+#   if ! [[ -x /tmp/platform-tools/adb ]]; then
+#     local url=https://dl.google.com/android/repository/platform-tools-latest-linux.zip
+#     local file_path=/tmp/platform-tools.zip
+#     wget --quiet --show-progress -nc -O "${file_path}" "${url}"
+#     unzip "${file_path}" -d /tmp
+#   fi
+#   HOME=${XDG_DATA_HOME:-${HOME}/.local/share}/android /tmp/platform-tools/adb "$@"
+# }
 
 # trust .nvim.lua in cwd
 nvim-trust() {

@@ -650,6 +650,27 @@ banner() {
   echo -e "${line}\n${TEXT}\n${line}"
 }
 
+# version comparison
+version_gt() {
+  [[ $1 != "$2" ]] \
+    && [[ "$(printf '%s\n' "$1" "$2" | sort -V | head -n1)" == "$2" ]]
+}
+version_ge() {
+  [[ $1 == "$2" ]] \
+    || [[ "$(printf '%s\n' "$1" "$2" | sort -V | head -n1)" == "$2" ]]
+}
+version_lt() {
+  [[ $1 != "$2" ]] \
+    && [[ "$(printf '%s\n' "$1" "$2" | sort -V | head -n1)" == "$1" ]]
+}
+version_le() {
+  [[ $1 == "$2" ]] \
+    || [[ "$(printf '%s\n' "$1" "$2" | sort -V | tail -n1)" == "$2" ]]
+}
+version_eq() {
+  [[ $1 == "$2" ]]
+}
+
 # cd to real path (of symlink dir)
 cdl() {
   if (($# != 1)); then

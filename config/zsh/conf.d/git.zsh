@@ -39,6 +39,7 @@ alias grv="git remote get-url origin"
 alias grvv="git remote -v"
 alias gs='git status'
 alias gsa='git stash apply'
+alias gsi='git status --ignored'
 alias gsp='git stash pop'
 alias gss='git status -s'
 alias gssb='git status -sb'

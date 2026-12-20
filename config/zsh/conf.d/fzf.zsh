@@ -7,7 +7,7 @@ fi
 source <(fzf --zsh)
 
 # custom opts
-export FZF_DEFAULT_OPTS="--height 30% --reverse --border --info inline-right \
+FZF_DEFAULT_OPTS="--height 30% --reverse --border --info inline-right \
 --bind 'home:first,end:last' \
 --bind 'ctrl-y:preview-up,ctrl-e:preview-down' \
 --bind 'ctrl-b:preview-page-up,ctrl-f:preview-page-down' \
@@ -17,7 +17,7 @@ export FZF_DEFAULT_OPTS="--height 30% --reverse --border --info inline-right \
 
 # temporary version compatibility workaround
 if version_ge $(fzf --version | awk ' {print $1}') 0.76.0; then
-  export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} --spinner '🌑🌒🌓🌔🌕🌖🌗🌘'"
+  FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} --spinner '🌑🌒🌓🌔🌕🌖🌗🌘'"
 fi
 
 # catppuccin colors (https://raw.githubusercontent.com/catppuccin/fzf/refs/heads/main/themes/catppuccin-fzf-macchiato.sh)
@@ -29,13 +29,13 @@ export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} \
 --color=border:#6E738D,label:#CAD3F5"
 
 # override border color
-export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} \
---color=border:#363A4F"
+FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS/6E738D/363A4F}"
 
 # extend colors
-export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} \
+FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} \
 --color=selected-fg:#b8c0e0"
 
+export FZF_DEFAULT_OPTS
 export FZF_DEFAULT_COMMAND="fd --type file --hidden --follow"
 export FZF_ALT_C_COMMAND="fd --type directory --hidden --follow"
 # export FZF_ALT_C_OPTS="--preview 'tree -a -L 1 -C {}'"

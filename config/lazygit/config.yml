@@ -2,6 +2,7 @@ git:
   diffRenderers:
     - command: delta --dark --paging=never --line-numbers-left-format='{nm}⫶' --line-numbers-right-format='{np}|' --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
     - type: builtin
+    - type: rawGit
   log:
     showGraph: when-maximised
 gui:

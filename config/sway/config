@@ -356,7 +356,7 @@ set {
   $identify border pixel 10
   $inhibit_focus inhibit_idle focus
   $inhibit_fullscreen inhibit_idle fullscreen
-  $popup floating enable; sticky enable
+  $popup floating enable, sticky enable
 }
 
 for_window {
@@ -369,7 +369,7 @@ for_window {
 
   # float - floating enable
   [app_id="blueman-manager"] $float
-  [app_id="brave-.*" title="Bitwarden"] $float; $center
+  [app_id="brave-.*" title="Bitwarden"] $float, $center
   [app_id="gucharmap"] $float
   [app_id="ibus-extension-gtk3"] $float
   [app_id="imv"] $float
@@ -393,7 +393,7 @@ for_window {
   [window_type="tooltip"] $float
   [window_type="utility"] $float
 
-  # popup - floating enable; sticky enable
+  # popup - floating enable, sticky enable
   [title="(?:Open|Save) (?:File|Folder|As)"] $popup
   [app_id="pavucontrol"] $popup
 

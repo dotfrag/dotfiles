@@ -31,6 +31,7 @@ alias gfp='git ls-files --full-name'
 alias ghl='git config --local core.hookspath .githooks'
 alias gignore='git update-index --assume-unchanged'
 alias glg='git log --oneline -5'
+alias gls="git ls-files | fzf --height 100% --preview 'bat --color=always {}' --preview2 'git log --color --oneline -- {}' --preview2-window 30%"
 alias gpa='git pull --autostash'
 alias gpr='git pull --rebase'
 alias gpra='git pull --rebase --autostash'

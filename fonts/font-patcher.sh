@@ -28,6 +28,9 @@ init() {
 
 get_latest_version() {
   LATEST_VERSION=$(curl -sLH 'Accept: application/json' 'https://api.github.com/repos/be5invis/Iosevka/releases/latest' | jq -r '.tag_name')
+  [[ ${LATEST_VERSION} == v* ]] || {
+    echo "Could not get latest version." >&2; exit 1
+  }
   LATEST_VERSION_URL="https://github.com/be5invis/Iosevka/releases/download/${LATEST_VERSION}/PkgTTF-IosevkaSS08-${LATEST_VERSION/v/}.zip"
   if grep -qs "${LATEST_VERSION}" "${SCRIPT_DIR}/version.txt"; then
     echo "Already on the latest version. No need to update."
@@ -36,29 +39,29 @@ get_latest_version() {
 }
 
 download_and_extract_font() {
-  wget -nc -q --show-progress "${LATEST_VERSION_URL}" -P "${ROOT_DIR}/"
-  unzip -u "${ROOT_DIR}/PkgTTF-IosevkaSS08-${LATEST_VERSION/v/}.zip" "${FILE_LIST[@]}" -d "${ROOT_DIR}/"
+  wget -c -q --show-progress "${LATEST_VERSION_URL}" -P "${ROOT_DIR}/"
+  unzip -u "${ROOT_DIR}/PkgTTF-IosevkaSS08-${LATEST_VERSION/v/}.zip" "${FILE_LIST[@]}" -d "${ROOT_DIR}/" || exit 1
 }
 
 patch_fonts() {
   rm -f "${IN_DIR:?}"/* "${OUT_DIR:?}"/*
   cp -t "${IN_DIR}" "${ROOT_DIR}"/*.ttf
-  ${DOCKER} run --rm -v "${IN_DIR}:/in" -v "${OUT_DIR}:/out" nerdfonts/patcher --complete --quiet
-  mv "${OUT_DIR:?}"/*.ttf "${SCRIPT_DIR}/"
+  ${DOCKER} run --rm -v "${IN_DIR}:/in" -v "${OUT_DIR}:/out" nerdfonts/patcher --complete --quiet || exit 1
+  mv "${OUT_DIR:?}"/*.ttf "${SCRIPT_DIR}/" || exit 1
 }
 
 patch_fonts_mono() {
   rm -f "${IN_DIR:?}"/* "${OUT_DIR:?}"/*
   cp -t "${IN_DIR}" "${ROOT_DIR}"/*.ttf
-  ${DOCKER} run --rm -v "${IN_DIR}:/in" -v "${OUT_DIR}:/out" nerdfonts/patcher --complete --mono --quiet
-  mv "${OUT_DIR:?}"/*.ttf "${SCRIPT_DIR}/"
+  ${DOCKER} run --rm -v "${IN_DIR}:/in" -v "${OUT_DIR}:/out" nerdfonts/patcher --complete --mono --quiet || exit 1
+  mv "${OUT_DIR:?}"/*.ttf "${SCRIPT_DIR}/" || exit 1
 }
 
 patch_fonts_propo() {
   rm -f "${IN_DIR:?}"/* "${OUT_DIR:?}"/*
   cp -t "${IN_DIR}" "${ROOT_DIR}"/IosevkaSS08-{Regular,Medium}.ttf
-  ${DOCKER} run --rm -v "${IN_DIR}:/in" -v "${OUT_DIR}:/out" nerdfonts/patcher --complete --variable-width-glyphs --quiet
-  mv "${OUT_DIR:?}"/*.ttf "${SCRIPT_DIR}/"
+  ${DOCKER} run --rm -v "${IN_DIR}:/in" -v "${OUT_DIR}:/out" nerdfonts/patcher --complete --variable-width-glyphs --quiet || exit 1
+  mv "${OUT_DIR:?}"/*.ttf "${SCRIPT_DIR}/" || exit 1
 }
 
 install_fonts() {
@@ -73,8 +76,8 @@ update_fonts_version() {
 }
 
 main() {
-  init
   get_latest_version
+  init
   download_and_extract_font
   patch_fonts
   # patch_fonts_mono

@@ -1,14 +1,19 @@
 #!/bin/bash
 
+set -euo pipefail
+
 cd "$(git rev-parse --show-toplevel)" || exit
 
 remote=$(git remote get-url origin)
 echo "Current remote: ${remote}"
 echo
 
-tmp_dir=/tmp/fonts-cleanup
+# filter-repo skips its own dirty check on repeat runs, then resets the working tree
+git diff --quiet HEAD || {
+  echo "Commit your changes first."; exit 1
+}
 
-mkdir -p "${tmp_dir}"
+tmp_dir=$(mktemp -d)
 git ls-files fonts/*.ttf | xargs cp -t "${tmp_dir}"
 
 if ! git-filter-repo --invert-paths --path-glob 'fonts/*.ttf'; then

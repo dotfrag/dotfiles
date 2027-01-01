@@ -3,6 +3,15 @@ git:
     - command: delta --dark --paging=never --line-numbers-left-format='{nm}⫶' --line-numbers-right-format='{np}|' --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
     - type: builtin
     - type: rawGit
+    # Delta-style stdin filter (DiffBandit compact ribbon layout)
+    - type: stdinFilter
+      name: diffbandit
+      colorArg: never
+      command: diffbandit pager --{{colorScheme}} --width={{width}}
+    # Optional: external diff mode (full-file diff, lockfile Smart Diff, visual image diffs)
+    - type: extDiff
+      name: diffbandit ext-diff
+      command: diffbandit ext-diff --{{colorScheme}} --width={{width}} --context={{diffContext}}
   log:
     showGraph: when-maximised
 gui:
